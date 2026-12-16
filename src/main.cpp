@@ -385,7 +385,7 @@ void benchmarkRender(const world &p_world) {
 	{
 		steadyTimer mt_timer;
 		mt_timer.start();
-		_renderer.renderImageMT(sample, bounce, vec2i{4, 1}, 0); //scan lines appear to have an edge perhaps with cache locality		
+		_renderer.renderImageMT(sample, bounce, vec2i{4, 1}, 18); //scan lines appear to have an edge perhaps with cache locality		
 		//_renderer.renderImage(sample, bounce, vec2i{4, 1}); //scan lines appear to have an edge perhaps with cache locality		
 		mt_time = mt_timer.milliseconds();
 	}
@@ -444,21 +444,22 @@ void fullRender(const world &p_world) {
 	_config.d_defocusAngle = constant::PI / 18;
 	_config.d_fov = FOV * 0.0174532925199;
 	
-	vec2i resolution(3840, 2160);
-	int samples = 40;
-	int bounces = 12;
+	//vec2i resolution(3840, 2160); //4k
+	vec2i resolution(12288, 6480); //12k
+	int samples = 20;
+	int bounces = 15;
 
-	PPM _image("4K_Render.ppm", resolution);
+	PPM _image("12K_Render.ppm", resolution);
 	renderer _renderer(&_image, &p_world, _config);
-	int ray_count = resolution.x * resolution.y * samples * bounces;
+	long long ray_count = 1LL * resolution.x * resolution.y * samples * bounces;
 
-	std::clog << "Rendering In 4K" << std::endl;
+	std::clog << "Rendering " << ray_count << " Rays for 12K" << std::endl;
 
 	steadyTimer timer;
 	timer.start();
 	{
 		scopeTimer timer("4K Render", std::clog);
-		_renderer.renderImageMT(samples, bounces, vec2i{4, 1}, 0);
+		_renderer.renderImageMT(samples, bounces, vec2i{128, 8}, 0);
 	}
 	timer.stop();
 	float mt_time = timer.milliseconds();
@@ -475,18 +476,19 @@ int main(int argc, char** argv) {
 	
 	//compareIntersectionCode(_world);
 	//return 2;
-	
-	world benchy_world(128, BVHTechnique::median, 2);
-	generateBenchmarkWorld(benchy_world);
-	for(int test_id = 0; test_id < 5; test_id++) {
-		std::clog << "Test " << test_id << std::endl;
-		benchmarkVector();
-		benchmarkRender(benchy_world);
+	if(0) {
+		world benchy_world(128, BVHTechnique::median, 2);
+		generateBenchmarkWorld(benchy_world);
+		for(int test_id = 0; test_id < 5; test_id++) {
+			std::clog << "Test " << test_id << std::endl;
+			benchmarkVector();
+			benchmarkRender(benchy_world);
+		}
 	}
 	
-	//world _world(world::MAX_OBJECTS, BVHTechnique::median, 2);
-	//generateWorld(_world);
-	//fullRender(_world);
+	world _world(world::MAX_OBJECTS, BVHTechnique::median, 2);
+	generateWorld(_world);
+	fullRender(_world);
 
 
 	return 0;

@@ -451,3 +451,37 @@ using single threaded tests to get the speed up of multi threaded rendering
 	f7000b0 10000 Rays @ 27.9344(0.00279344 ms/ray)
 	f7000b0 5000000 Rays @ 1915.46(0.000383092 ms/ray)
 	Done Rendering 100x100 Pixel(s)
+
+linux bare metal
+	BVH Build Time: 0.208807 ms
+	Node Count for 128 objects: 255
+	Test 0
+	45d29ac [10'000'000] * vec3f.unit(): 511.823 ms
+	45d29ac 10000 Rays @ 26.6881(0.00266881 ms/ray)
+	8971f34 Using 14 Threads
+	45d29ac 5000000 Rays @ 177.016(3.54033e-05 ms/ray)
+	Done Rendering 100x100 Pixel(s)
+	Test 1
+	45d29ac [10'000'000] * vec3f.unit(): 524.132 ms
+	45d29ac 10000 Rays @ 27.1258(0.00271258 ms/ray)
+	8971f34 Using 14 Threads
+	45d29ac 5000000 Rays @ 177.217(3.54434e-05 ms/ray)
+	Done Rendering 100x100 Pixel(s)
+	Test 2
+	45d29ac [10'000'000] * vec3f.unit(): 522.423 ms
+	45d29ac 10000 Rays @ 27.3099(0.00273099 ms/ray)
+	8971f34 Using 14 Threads
+	45d29ac 5000000 Rays @ 178.069(3.56139e-05 ms/ray)
+	Done Rendering 100x100 Pixel(s)
+	Test 3
+	45d29ac [10'000'000] * vec3f.unit(): 510.56 ms
+	45d29ac 10000 Rays @ 26.749(0.0026749 ms/ray)
+	8971f34 Using 14 Threads
+	45d29ac 5000000 Rays @ 176.62(3.53241e-05 ms/ray)
+	Done Rendering 100x100 Pixel(s)
+	Test 4
+	45d29ac [10'000'000] * vec3f.unit(): 509.922 ms
+	45d29ac 10000 Rays @ 26.489(0.0026489 ms/ray)
+	8971f34 Using 14 Threads
+	45d29ac 5000000 Rays @ 177.15(3.54299e-05 ms/ray)
+	Done Rendering 100x100 Pixel(s)
